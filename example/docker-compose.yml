@@ -1,0 +1,12 @@
+services:
+  server:
+    build:
+      context: .
+      additional_contexts:
+        project_root: ../
+      dockerfile: Dockerfile
+
+    ports:
+      - 8080:8080
+    volumes:
+      - ./static:/app/static
