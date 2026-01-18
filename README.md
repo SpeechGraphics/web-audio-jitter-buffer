@@ -1,12 +1,20 @@
 # Web Audio Jitter Buffer
 
 ## Project Description
+
 A modular, high-performance web audio processing pipeline designed for low-latency interactive audio applications.
 
-## Motivation
-WebRTC's jitter buffer is good in quality, but not modular enough to be used outside of the WebRTC stack. 
+## Development
 
-https://github.com/security-union/videocall-rs/tree/main/neteq contains a good re-implementation of the jitter buffer, but it still introduces audio artifacts between the jitter buffer and the playback, due to JS limitations in communicating with the audio thread. 
+1. `cd example`
+2. `docker compose up --watch --build`
+3. open http://localhost:8080
+
+## Motivation
+
+WebRTC's jitter buffer is good in quality, but not modular enough to be used outside of the WebRTC stack.
+
+https://github.com/security-union/videocall-rs/tree/main/neteq contains a good re-implementation of the jitter buffer, but it still introduces audio artifacts between the jitter buffer and the playback, due to JS limitations in communicating with the audio thread.
 
 Moving the whole jitter buffer into the audio thread is not viable, because the analysis part of the jitter buffer is too heavy for the audio thread.
 

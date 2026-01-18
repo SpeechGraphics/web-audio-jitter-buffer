@@ -1,0 +1,259 @@
+#0 building with "mybuilder" instance using docker-container driver
+
+#1 [server internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.51kB done
+#1 DONE 0.0s
+
+#2 [server context project_root] load .dockerignore
+#2 transferring project_root: 84B done
+#2 DONE 0.1s
+
+#3 [server internal] load metadata for docker.io/library/alpine:3.20
+#3 DONE 0.3s
+
+#4 [server internal] load metadata for docker.io/library/golang:1.24-alpine
+#4 DONE 0.3s
+
+#5 [server internal] load metadata for docker.io/library/rust:1-slim
+#5 DONE 0.3s
+
+#6 [server internal] load .dockerignore
+#6 transferring context: 55B done
+#6 DONE 0.0s
+
+#7 [server internal] load build context
+#7 DONE 0.0s
+
+#8 [server context project_root] load from client
+#8 DONE 0.0s
+
+#9 [server context project_root] load from client
+#9 DONE 0.0s
+
+#10 [server context project_root] load from client
+#10 DONE 0.0s
+
+#11 [server context project_root] load from client
+#11 DONE 0.0s
+
+#12 [server context project_root] load from client
+#12 DONE 0.0s
+
+#13 [server context project_root] load from client
+#13 DONE 0.0s
+
+#14 [server stage-2 1/5] FROM docker.io/library/alpine:3.20@sha256:765942a4039992336de8dd5db680586e1a206607dd06170ff0a37267a9e01958
+#14 resolve docker.io/library/alpine:3.20@sha256:765942a4039992336de8dd5db680586e1a206607dd06170ff0a37267a9e01958 0.1s done
+#14 DONE 0.1s
+
+#15 [server js-builder  1/18] FROM docker.io/library/rust:1-slim@sha256:bf3368a992915f128293ac76917ab6e561e4dda883273c8f5c9f6f8ea37a378e
+#15 resolve docker.io/library/rust:1-slim@sha256:bf3368a992915f128293ac76917ab6e561e4dda883273c8f5c9f6f8ea37a378e 0.1s done
+#15 DONE 0.1s
+
+#16 [server go-builder 1/7] FROM docker.io/library/golang:1.24-alpine@sha256:ea36b0763bc748640c08b682d398261bfdd82cb49b5f526949d3c8e20e26f448
+#16 resolve docker.io/library/golang:1.24-alpine@sha256:ea36b0763bc748640c08b682d398261bfdd82cb49b5f526949d3c8e20e26f448 0.1s done
+#16 DONE 0.1s
+
+#8 [server context project_root] load from client
+#8 transferring project_root: 88.09kB done
+#8 DONE 0.1s
+
+#12 [server context project_root] load from client
+#12 transferring project_root: 141B done
+#12 DONE 0.1s
+
+#10 [server context project_root] load from client
+#10 transferring project_root: 17.96kB done
+#10 DONE 0.1s
+
+#11 [server context project_root] load from client
+#11 transferring project_root: 4.02kB done
+#11 DONE 0.1s
+
+#9 [server context project_root] load from client
+#9 transferring project_root: 4.12kB done
+#9 DONE 0.2s
+
+#7 [server internal] load build context
+#7 transferring context: 80B done
+#7 DONE 0.1s
+
+#13 [server context project_root] load from client
+#13 transferring project_root: 53.55kB done
+#13 DONE 0.2s
+
+#17 [server js-builder  5/18] RUN rustup target add wasm32-unknown-unknown
+#17 CACHED
+
+#18 [server js-builder 11/18] RUN --mount=type=cache,target=/usr/local/cargo/registry     --mount=type=cache,target=/usr/local/cargo/git     WASM_BINDGEN_VERSION=$(awk '$1=="name" && $3=="\"wasm-bindgen\"" {f=1} f && $1=="version" {print substr($3,2,length($3)-2); exit}' rust/analyzer/Cargo.lock)     && cargo install wasm-bindgen-cli --version ${WASM_BINDGEN_VERSION}
+#18 CACHED
+
+#19 [server js-builder  2/18] RUN apt-get update && apt-get install -y curl git jq
+#19 CACHED
+
+#20 [server js-builder  3/18] RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
+#20 CACHED
+
+#21 [server js-builder  7/18] COPY --from=project_root ts/package.json ts/package-lock.json ./ts/
+#21 CACHED
+
+#22 [server js-builder  9/18] COPY --from=project_root rust/analyzer/Cargo.toml rust/analyzer/Cargo.lock ./rust/analyzer/
+#22 CACHED
+
+#23 [server js-builder  6/18] WORKDIR /app
+#23 CACHED
+
+#24 [server js-builder 13/18] RUN --mount=type=cache,target=/root/.npm     npm install
+#24 CACHED
+
+#25 [server js-builder 10/18] COPY --from=project_root rust/player/Cargo.toml rust/player/Cargo.lock ./rust/player/
+#25 CACHED
+
+#26 [server js-builder 12/18] WORKDIR /app/ts
+#26 CACHED
+
+#27 [server js-builder  4/18] RUN apt-get install -y nodejs
+#27 CACHED
+
+#28 [server js-builder  8/18] COPY --from=project_root rust/common/Cargo.toml rust/common/Cargo.lock ./rust/common/
+#28 CACHED
+
+#29 [server js-builder 14/18] WORKDIR /app
+#29 CACHED
+
+#30 [server js-builder 15/18] COPY --from=project_root rust ./rust
+#30 DONE 0.1s
+
+#31 [server js-builder 16/18] COPY --from=project_root ts ./ts
+#31 DONE 0.1s
+
+#32 [server js-builder 17/18] WORKDIR /app/ts
+#32 DONE 0.1s
+
+#33 [server js-builder 18/18] RUN --mount=type=cache,target=/usr/local/cargo/registry     --mount=type=cache,target=/usr/local/cargo/git     --mount=type=cache,target=/root/.cache     --mount=type=cache,target=/app/rust/target     npm run build
+#33 0.382 
+#33 0.382 > web-audio-jitter-buffer@0.0.0 build
+#33 0.382 > npm run build:wasm && vite build
+#33 0.382 
+#33 0.460 
+#33 0.460 > web-audio-jitter-buffer@0.0.0 build:wasm
+#33 0.460 > npm run build:wasm:analyzer && npm run build:wasm:player
+#33 0.460 
+#33 0.536 
+#33 0.536 > web-audio-jitter-buffer@0.0.0 build:wasm:analyzer
+#33 0.536 > wasm-pack build ../rust/analyzer --target web --out-dir ../../ts/src/worker/pkg
+#33 0.536 
+#33 0.724 [INFO]: Checking for the Wasm target...
+#33 0.800 [INFO]: Compiling to Wasm...
+#33 0.849 warning: unused variable: `audio_data`
+#33 0.849   --> src/lib.rs:34:27
+#33 0.849    |
+#33 0.849 34 |     pub fn analyze(&self, audio_data: &[f32]) -> AnalysisResult {
+#33 0.849    |                           ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_audio_data`
+#33 0.849    |
+#33 0.849    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+#33 0.849 
+#33 0.849 warning: field `sample_rate` is never read
+#33 0.849   --> src/lib.rs:13:5
+#33 0.849    |
+#33 0.849 12 | pub struct Analyzer {
+#33 0.849    |            -------- field in this struct
+#33 0.849 13 |     sample_rate: u32,
+#33 0.849    |     ^^^^^^^^^^^
+#33 0.849    |
+#33 0.849    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+#33 0.849 
+#33 0.849 warning: `analyzer` (lib) generated 2 warnings (run `cargo fix --lib -p analyzer` to apply 1 suggestion)
+#33 0.849     Finished `release` profile [optimized] target(s) in 0.01s
+#33 0.870 [INFO]: Optimizing wasm binaries with `wasm-opt`...
+#33 1.083 [INFO]: Optional fields missing from Cargo.toml: 'description', 'repository', and 'license'. These are not necessary, but recommended
+#33 1.083 [INFO]: :-) Done in 0.39s
+#33 1.083 [INFO]: :-) Your wasm pkg is ready to publish at ../ts/src/worker/pkg.
+#33 1.156 
+#33 1.156 > web-audio-jitter-buffer@0.0.0 build:wasm:player
+#33 1.156 > wasm-pack build ../rust/player --target web --out-dir ../../ts/src/player/pkg
+#33 1.156 
+#33 1.292 [INFO]: Checking for the Wasm target...
+#33 1.367 [INFO]: Compiling to Wasm...
+#33 1.424    Compiling player v0.1.0 (/app/rust/player)
+#33 1.495 warning: fields `sample_rate` and `min_latency_samples` are never read
+#33 1.495   --> src/lib.rs:15:5
+#33 1.495    |
+#33 1.495 13 | pub struct JitterBuffer {
+#33 1.495    |            ------------ fields in this struct
+#33 1.495 14 |     // Determine the buffer size based on sample rate and latency requirements
+#33 1.495 15 |     sample_rate: u32,
+#33 1.495    |     ^^^^^^^^^^^
+#33 1.495 16 |     buffer: VecDeque<f32>,
+#33 1.495 17 |     min_latency_samples: usize,
+#33 1.495    |     ^^^^^^^^^^^^^^^^^^^
+#33 1.495    |
+#33 1.495    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+#33 1.495 
+#33 1.637 warning: `player` (lib) generated 1 warning
+#33 1.637     Finished `release` profile [optimized] target(s) in 0.23s
+#33 1.663 [INFO]: Optimizing wasm binaries with `wasm-opt`...
+#33 1.896 [INFO]: Optional fields missing from Cargo.toml: 'description', 'repository', and 'license'. These are not necessary, but recommended
+#33 1.896 [INFO]: :-) Done in 0.64s
+#33 1.896 [INFO]: :-) Your wasm pkg is ready to publish at ../ts/src/player/pkg.
+#33 2.063 vite v5.4.21 building for production...
+#33 2.092 transforming...
+#33 2.241 ✓ 5 modules transformed.
+#33 2.245 rendering chunks...
+#33 2.257 computing gzip size...
+#33 2.260 dist/assets/player.worklet-CVzQIIkL.js  10.91 kB
+#33 2.260 dist/assets/worker-CznMKSQY.js          74.42 kB
+#33 2.260 dist/web-audio-jitter-buffer.js         61.86 kB │ gzip: 23.68 kB
+#33 2.260 ✓ built in 183ms
+#33 2.271 npm notice
+#33 2.271 npm notice New major version of npm available! 10.9.4 -> 11.7.0
+#33 2.271 npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.7.0
+#33 2.271 npm notice To update run: npm install -g npm@11.7.0
+#33 2.271 npm notice
+#33 DONE 2.3s
+
+#34 [server go-builder 4/7] COPY go.mod go.sum* ./
+#34 CACHED
+
+#35 [server go-builder 5/7] RUN go mod download
+#35 CACHED
+
+#36 [server go-builder 7/7] RUN --mount=type=cache,target=/root/.cache/go-build     --mount=type=cache,target=/go/pkg/mod     CGO_ENABLED=0 GOOS=linux go build -o /tmp/audio-streamer main.go
+#36 CACHED
+
+#37 [server stage-2 3/5] WORKDIR /app
+#37 CACHED
+
+#38 [server stage-2 2/5] RUN apk add --no-cache ffmpeg ca-certificates
+#38 CACHED
+
+#39 [server go-builder 2/7] RUN apk add --no-cache git build-base
+#39 CACHED
+
+#40 [server go-builder 3/7] WORKDIR /app
+#40 CACHED
+
+#41 [server go-builder 6/7] COPY main.go ./
+#41 CACHED
+
+#42 [server stage-2 4/5] COPY --from=go-builder /tmp/audio-streamer /app/audio-streamer
+#42 CACHED
+
+#43 [server stage-2 5/5] COPY --from=js-builder /app/ts/dist /app/lib
+#43 DONE 0.1s
+
+#44 [server] exporting to docker image format
+#44 exporting layers
+#44 exporting layers 0.2s done
+#44 exporting manifest sha256:ddc090b965e123a730dbe98fb022a3435d3c5dfc69732e3f6a17659d98a4a4be 0.0s done
+#44 exporting config sha256:6db5b6cfcdc414c09d1de45e505c3afab2590c0138c19e1bf402f2c2e4f850c0 0.0s done
+#44 sending tarball
+#44 sending tarball 0.3s done
+#44 DONE 0.6s
+
+#45 [server] importing to docker
+#45 loading layer c1eb8254ac17 32.77kB / 98.42kB 0.1s done
+#45 DONE 0.1s
+
+#46 [server] resolving provenance for metadata file
+#46 DONE 0.0s

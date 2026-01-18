@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build:wasm:analyzer": "wasm-pack build ../rust/analyzer --target web --out-dir ../../ts/src/worker/pkg",
+    "build:wasm:player": "wasm-pack build ../rust/player --target web --out-dir ../../ts/src/player/pkg",
+    "build:wasm": "npm run build:wasm:analyzer && npm run build:wasm:player",
+    "build": "npm run build:wasm && vite build",
     "preview": "vite preview"
   },
   "devDependencies": {

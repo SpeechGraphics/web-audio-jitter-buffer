@@ -11,7 +11,11 @@ export class Streaming {
   }
 
   async connect() {
-    this.socket = new WebSocket((window.location.protocol === 'https:' ? 'wss://' : 'ws://') + window.location.host + '/stream');
+    this.socket = new WebSocket(
+      (window.location.protocol === 'https:' ? 'wss://' : 'ws://') +
+        window.location.host +
+        '/stream',
+    );
 
     this.socket.addEventListener('open', () => {
       console.log('connected to server');

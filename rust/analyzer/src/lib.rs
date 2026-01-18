@@ -1,6 +1,14 @@
 use wasm_bindgen::prelude::*;
+use log::info;
+
 
 #[wasm_bindgen]
+pub fn init_logging() {
+    common::init().ok();
+}
+
+#[wasm_bindgen]
+
 pub struct Analyzer {
     sample_rate: u32,
 }
@@ -19,6 +27,7 @@ pub struct AnalysisResult {
 impl Analyzer {
     #[wasm_bindgen(constructor)]
     pub fn new(sample_rate: u32) -> Analyzer {
+        info!("Initializing Analyzer with sample rate: {}", sample_rate);
         Analyzer { sample_rate }
     }
 

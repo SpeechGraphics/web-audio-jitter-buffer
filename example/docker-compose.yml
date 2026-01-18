@@ -8,5 +8,19 @@ services:
 
     ports:
       - 8080:8080
-    volumes:
-      - ./static:/app/static
+    develop:
+      watch:
+        - path: main.go
+          action: rebuild
+        - path: ./static
+          action: sync
+          target: /app/static
+        - path: ../ts
+          action: rebuild
+          ignore:
+            - node_modules/
+            - dist/
+        - path: ../rust
+          action: rebuild
+          ignore:
+            - "**/target/"

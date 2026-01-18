@@ -15,7 +15,7 @@ const targetDelayEl = document.getElementById('target-delay');
 const bufferedAudioEl = document.getElementById('buffered-audio');
 
 // AudioPipeline creates its own AudioContext
-const pipeline = new AudioPipeline();
+const pipeline = new AudioPipeline(48000);
 const streaming = new Streaming();
 
 async function start() {
@@ -27,9 +27,9 @@ async function start() {
   streaming.onPacket((packet) => {
     // Map streaming packet to pipeline packet
     pipeline.pushPacket({
-        payload: packet.payload,
-        sequence: packet.seq,
-        timestamp: packet.timestamp
+      payload: packet.payload,
+      sequence: packet.seq,
+      timestamp: packet.timestamp,
     });
   });
 
